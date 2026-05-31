@@ -1,0 +1,25 @@
+# Virtual env
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Dataset
+data/raw/
+
+# Generated
+data/processed/
+
+# VS Code
+.vscode/
+
+# Environment
+.env
+
+# Notebook
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+.DS_Store
