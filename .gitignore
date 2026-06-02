@@ -23,3 +23,17 @@ data/processed/
 # OS
 Thumbs.db
 .DS_Store
+
+
+# Reports and generated artifacts
+reports/*.html
+
+# Streamlit cache
+.streamlit/
+
+# Model artifacts (if any later)
+*.pkl
+*.joblib
+
+# Logs
+*.log
