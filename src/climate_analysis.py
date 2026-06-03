@@ -14,6 +14,11 @@ DATA = (
 
 def monthly_temperature():
 
+    if not DATA.exists():
+        raise FileNotFoundError(
+            f"Processed dataset not found: {DATA}"
+        )
+
     df = pd.read_csv(DATA)
 
     climate = (

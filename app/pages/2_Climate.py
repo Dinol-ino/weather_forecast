@@ -17,16 +17,21 @@ st.title(
     "Climate Analysis"
 )
 
-df = monthly_temperature()
+try:
+    df = monthly_temperature()
 
-fig = px.line(
-    df,
-    x="month",
-    y="temperature_celsius",
-    markers=True
-)
+    fig = px.line(
+        df,
+        x="month",
+        y="temperature_celsius",
+        markers=True
+    )
 
-st.plotly_chart(
-    fig,
-    use_container_width=True
-)
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+except FileNotFoundError:
+    st.warning(
+        "The processed dataset is not available in this deployment, so the climate chart cannot be shown."
+    )

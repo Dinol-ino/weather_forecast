@@ -14,6 +14,11 @@ DATA = (
 
 def get_air():
 
+    if not DATA.exists():
+        raise FileNotFoundError(
+            f"Processed dataset not found: {DATA}"
+        )
+
     df = pd.read_csv(DATA)
 
     cols = [

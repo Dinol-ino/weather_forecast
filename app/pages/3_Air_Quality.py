@@ -17,13 +17,18 @@ st.title(
     "Air Quality"
 )
 
-df = get_air()
+try:
+    df = get_air()
 
-fig = px.box(
-    df
-)
+    fig = px.box(
+        df
+    )
 
-st.plotly_chart(
-    fig,
-    use_container_width=True
-)
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+except FileNotFoundError:
+    st.warning(
+        "The processed dataset is not available in this deployment, so the air quality chart cannot be shown."
+    )
